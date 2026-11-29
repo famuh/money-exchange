@@ -1,0 +1,66 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { Button, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+
+export interface OptionCardItem<T extends string> {
+  value: T;
+  label: string;
+  description: string;
+  icon: ReactNode;
+}
+
+interface OptionCardsProps<T extends string> {
+  label: string;
+  options: readonly OptionCardItem<T>[];
+  value: T;
+  onChange: (value: T) => void;
+}
+
+export function OptionCards<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: OptionCardsProps<T>) {
+  return (
+    <VStack align="stretch" gap={2}>
+      <Text fontSize="xs" fontWeight="semibold" color="fg.muted">
+        {label}
+      </Text>
+      <SimpleGrid columns={{ base: 1, md: 2 }} gap={3}>
+        {options.map((option) => (
+          <Button
+            key={option.value}
+            type="button"
+            variant="outline"
+            h="auto"
+            py={3}
+            px={3}
+            justifyContent="flex-start"
+            aria-pressed={value === option.value}
+            borderColor={value === option.value ? "blue.500" : "gray.200"}
+            bg={value === option.value ? "blue.50" : "bg.panel"}
+            color={value === option.value ? "blue.700" : "fg"}
+            onClick={() => onChange(option.value)}
+          >
+            <VStack align="flex-start" gap={0}>
+              <Text
+                fontSize="sm"
+                fontWeight="bold"
+                display="inline-flex"
+                gap={2}
+              >
+                {option.icon}
+                {option.label}
+              </Text>
+              <Text fontSize="xs" color="fg.muted" fontWeight="normal">
+                {option.description}
+              </Text>
+            </VStack>
+          </Button>
+        ))}
+      </SimpleGrid>
+    </VStack>
+  );
+}

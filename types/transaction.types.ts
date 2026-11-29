@@ -1,4 +1,5 @@
 import type {
+  DeliverySpeed,
   RecipientData,
   TransferDraft,
   TransferStatus,
@@ -22,7 +23,7 @@ export interface CompletedTransfer {
   discount: number;
   totalPaid: number;
   serviceType: "bank" | "ewallet";
-  deliverySpeed: "instant" | "regular";
+  deliverySpeed: DeliverySpeed;
   senderBank: string;
   recipient: RecipientData;
   rating?: number;

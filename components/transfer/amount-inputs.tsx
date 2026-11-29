@@ -29,7 +29,7 @@ export function AmountInputs({
     <VStack align="stretch" gap={4}>
       <Field.Root>
         <Field.Label fontSize="xs" color="fg.muted">
-          Kamu Mengirim
+          You Send
         </Field.Label>
         <HStack>
           <Input
@@ -51,7 +51,7 @@ export function AmountInputs({
 
       <Field.Root>
         <Field.Label fontSize="xs" color="fg.muted">
-          Penerima Menerima
+          Recipient gets
         </Field.Label>
         <HStack>
           <Input
@@ -71,7 +71,7 @@ export function AmountInputs({
       </Field.Root>
 
       <Text fontSize="xs" color="fg.muted">
-        Kurs {currency} terhadap IDR
+        Kurs {currency} to IDR
       </Text>
     </VStack>
   );

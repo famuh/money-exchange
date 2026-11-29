@@ -1,7 +1,7 @@
 import type { BankType } from "./bank.types";
 
 export type ServiceType = BankType;
-export type DeliverySpeed = "instant" | "regular";
+export type DeliverySpeed = "instant" | "normal";
 export type TransferStatus = "Completed" | "Processing" | "Failed";
 
 export interface RecipientData {

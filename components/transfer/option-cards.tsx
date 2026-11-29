@@ -6,7 +6,7 @@ import { Button, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 export interface OptionCardItem<T extends string> {
   value: T;
   label: string;
-  description: string;
+  description?: string;
   icon: ReactNode;
 }
 
@@ -54,7 +54,7 @@ export function OptionCards<T extends string>({
                 {option.icon}
                 {option.label}
               </Text>
-              <Text fontSize="xs" color="fg.muted" fontWeight="normal">
+              <Text fontSize="xs" color="GrayText" fontWeight="normal">
                 {option.description}
               </Text>
             </VStack>

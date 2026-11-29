@@ -35,13 +35,11 @@ const SERVICES = [
   {
     value: "bank" as const,
     label: "Bank Transfer",
-    description: "All major banks",
     icon: <Building2 size={16} aria-hidden />,
   },
   {
     value: "ewallet" as const,
     label: "E-Wallet",
-    description: "Instant wallet credit",
     icon: <Wallet size={16} aria-hidden />,
   },
 ];
@@ -50,13 +48,13 @@ const SPEEDS = [
   {
     value: "instant" as const,
     label: "Instant",
-    description: "Arrives in minutes",
+    description: "20 minutes",
     icon: <Zap size={16} aria-hidden />,
   },
   {
-    value: "regular" as const,
-    label: "Regular",
-    description: "1 to 2 days",
+    value: "normal" as const,
+    label: "Normal",
+    description: "1 banking day",
     icon: <Clock size={16} aria-hidden />,
   },
 ];
@@ -211,12 +209,19 @@ export function CalculatorForm() {
 
       <Box bg="bg.panel" p={4} borderRadius="xl" borderWidth="1px">
         <VStack align="stretch" gap={2} fontSize="sm">
-          <HStack justify="space-between" color="fg.muted">
-            <Text>Transfer fee</Text>
+          <HStack justify="space-between" color="GrayText">
+            <Text>Sent Amount</Text>
+            <Text fontWeight="medium" color="fg.muted">
+              {formatIdr(effectiveSend)}
+            </Text>
+          </HStack>
+
+          <HStack justify="space-between" color="GrayText">
+            <Text>Fee</Text>
             <Text fontWeight="medium">{formatIdr(fee)}</Text>
           </HStack>
           <HStack justify="space-between" fontWeight="bold" fontSize="md">
-            <Text>Total to pay</Text>
+            <Text>Total Amount</Text>
             <Text color="blue.600">{formatIdr(total)}</Text>
           </HStack>
         </VStack>

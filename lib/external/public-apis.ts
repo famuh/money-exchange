@@ -2,7 +2,6 @@ import type { CountryOption } from "@/types/countries.type";
 
 interface RateCatalog {
   base: "IDR";
-  /** Jumlah mata uang tujuan untuk 1 IDR. */
   rates: Record<string, number>;
   updatedAt: string;
 }
@@ -36,7 +35,6 @@ async function fetchJson<T>(url: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-/** Satu helper cache untuk negara dan kurs: hasil segar dipakai, gagal pakai data lama. */
 async function cached<T>(
   key: string,
   ttlMs: number,
@@ -125,12 +123,10 @@ async function loadRates(): Promise<RateCatalog> {
   return { base: "IDR", rates, updatedAt: payload.time_last_update_utc };
 }
 
-/** Ambil daftar negara dari URL di .env. */
 export function getPublicCountries(): Promise<CountryOption[]> {
   return cached("countries", COUNTRY_TTL_MS, loadCountries);
 }
 
-/** Ambil kurs IDR dari URL di .env. */
 export function getPublicRates(): Promise<RateCatalog> {
   return cached("rates", RATE_TTL_MS, loadRates);
 }

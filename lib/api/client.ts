@@ -6,7 +6,6 @@ function isApiErrorPayload(value: unknown): value is ApiErrorPayload {
   return candidate.error === true && typeof candidate.description === "string";
 }
 
-/** Typed boundary for every Route Handler call. */
 export async function apiFetch<T>(
   path: string,
   init?: RequestInit

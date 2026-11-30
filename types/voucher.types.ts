@@ -4,7 +4,7 @@ export interface Voucher {
   code: string;
   label: string;
   type: VoucherType;
-  /** Percent (0-100) for `percent`, IDR amount for `fixed`. */
+  // Persentase (0-100) untuk `percent`, nominal IDR untuk `fixed`.
   value: number;
   maxDiscount?: number;
 }

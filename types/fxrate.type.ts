@@ -1,6 +1,6 @@
 export interface ExchangeRate {
   currency: string;
-  /** Amount of destination currency received for 1 IDR. */
+  // Jumlah mata uang tujuan untuk 1 IDR.
   rate: number;
   updatedAt: string;
 }

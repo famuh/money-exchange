@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Topremit
 
-## Getting Started
+Prototype transfer uang internasional. Alurnya sederhana:
+Calculator → Recipient → Review → Success. Halaman History bisa dibuka kapan
+saja.
 
-First, run the development server:
+Negara dan kurs diambil dari API publik. Bank, voucher, dan transaksi masih
+memakai data dummy. Tidak perlu API key.
+
+## Menjalankan
+
+Salin `.env.example` ke `.env`, lalu:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Pemeriksaan:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm run lint
+npm run format:check
+npm run build
+```
 
-## Learn More
+## Teknologi
 
-To learn more about Next.js, take a look at the following resources:
+Next.js App Router, React 19, TypeScript, Chakra UI v3, React Hook Form + Yup,
+TanStack Query, dan Zustand.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Struktur singkat
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+app/          halaman dan API lokal
+components/   tampilan
+hooks/        logika form, fetch, dan guard
+lib/          fetch, biaya, format, data dummy
+store/        draf dan riwayat
+types/        tipe data
+```
 
-## Deploy on Vercel
+## Cara kerjanya
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Data dari server disimpan TanStack Query.
+- Data yang diketik user disimpan Zustand, jadi tetap ada saat pindah halaman
+  atau refresh.
+- Di Calculator, kolom yang diketik jadi acuan. Kolom lain dihitung dari situ,
+  tanpa request tiap ketikan.
+- Aturan biaya ada di satu file supaya angkanya konsisten.
+- Bahasa bisa diganti di header (ID/EN). Pilihannya tersimpan di browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Alur
+
+1. Calculator — pilih negara, isi jumlah, lihat biaya dan total.
+2. Recipient — isi data penerima.
+3. Review — cek ringkasan, pakai voucher, lalu konfirmasi.
+4. Success — lihat hasil dan beri rating.
+5. History — lihat transaksi yang sudah dibuat.
+
+## Catatan
+
+- Transaksi masih disimpan di memori server.
+- Belum ada tes otomatis.

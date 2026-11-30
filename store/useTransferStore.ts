@@ -88,7 +88,7 @@ export const useTransferStore = create<TransferState>()(
       setHydrated: (hydrated) => set({ hasHydrated: hydrated }),
     }),
     {
-      name: "topremit-transfer-storage",
+      name: "transfer-storage",
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         draft: state.draft,

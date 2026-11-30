@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Alert, Box, Button, Spinner, Text } from "@chakra-ui/react";
+import { useTranslate } from "@/hooks/use-translate";
 import { toErrorMessage } from "@/lib/api/client";
 
 interface StateViewProps {
@@ -13,21 +14,22 @@ interface StateViewProps {
   children: ReactNode;
 }
 
-/** Standard loading / error / empty handling for every TanStack Query. */
 export function StateView({
   isLoading,
   error,
   isEmpty = false,
-  emptyMessage = "Nothing here yet.",
+  emptyMessage,
   onRetry,
   children,
 }: StateViewProps) {
+  const { t } = useTranslate();
+
   if (isLoading) {
     return (
       <Box py={10} textAlign="center" aria-busy="true">
         <Spinner size="lg" colorPalette="blue" />
         <Text mt={3} fontSize="sm" color="fg.muted">
-          Loading...
+          {t("loading")}
         </Text>
       </Box>
     );
@@ -38,12 +40,12 @@ export function StateView({
       <Alert.Root status="error" borderRadius="lg">
         <Alert.Indicator />
         <Alert.Content>
-          <Alert.Title>Could not load data</Alert.Title>
+          <Alert.Title>{t("loadError")}</Alert.Title>
           <Alert.Description>{toErrorMessage(error)}</Alert.Description>
         </Alert.Content>
         {onRetry ? (
           <Button size="xs" variant="outline" onClick={onRetry}>
-            Retry
+            {t("retry")}
           </Button>
         ) : null}
       </Alert.Root>
@@ -55,7 +57,9 @@ export function StateView({
       <Alert.Root status="info" borderRadius="lg">
         <Alert.Indicator />
         <Alert.Content>
-          <Alert.Description>{emptyMessage}</Alert.Description>
+          <Alert.Description>
+            {emptyMessage ?? t("emptyDefault")}
+          </Alert.Description>
         </Alert.Content>
       </Alert.Root>
     );

@@ -21,25 +21,26 @@ import {
   Wallet,
   Zap,
 } from "lucide-react";
+import { StateView } from "@/components/ui/state-view";
 import { useCountries } from "@/hooks/use-countries";
 import { useExchangeRate } from "@/hooks/use-exchange-rate";
+import { useTranslate } from "@/hooks/use-translate";
 import { calculateFee, calculateTotal } from "@/lib/fees";
 import { formatIdr } from "@/lib/format";
 import { useTransferStore } from "@/store/useTransferStore";
 import type { DeliverySpeed, ServiceType } from "@/types/transfer.types";
 import { AmountInputs } from "./amount-inputs";
 import { OptionCards } from "./option-cards";
-import { StateView } from "@/components/ui/state-view";
 
 const SERVICES = [
   {
     value: "bank" as const,
-    label: "Bank Transfer",
+    label: "method.bank" as const,
     icon: <Building2 size={16} aria-hidden />,
   },
   {
     value: "ewallet" as const,
-    label: "E-Wallet",
+    label: "method.ewallet" as const,
     icon: <Wallet size={16} aria-hidden />,
   },
 ];
@@ -47,20 +48,21 @@ const SERVICES = [
 const SPEEDS = [
   {
     value: "instant" as const,
-    label: "Instant",
-    description: "20 minutes",
+    label: "speed.instant" as const,
+    description: "speed.instantDesc" as const,
     icon: <Zap size={16} aria-hidden />,
   },
   {
     value: "normal" as const,
-    label: "Normal",
-    description: "1 banking day",
+    label: "speed.normal" as const,
+    description: "speed.normalDesc" as const,
     icon: <Clock size={16} aria-hidden />,
   },
 ];
 
 export function CalculatorForm() {
   const router = useRouter();
+  const { t } = useTranslate();
   const draft = useTransferStore((s) => s.draft);
   const updateDraft = useTransferStore((s) => s.updateDraft);
 
@@ -118,10 +120,10 @@ export function CalculatorForm() {
     <VStack align="stretch" gap={6}>
       <Box>
         <Text fontSize="2xl" fontWeight="bold" letterSpacing="-0.02em">
-          How much are you sending?
+          {t("calc.title")}
         </Text>
         <Text fontSize="sm" color="fg.muted" mt={1}>
-          Transparent rates with no hidden fees.
+          {t("calc.subtitle")}
         </Text>
       </Box>
 
@@ -129,12 +131,12 @@ export function CalculatorForm() {
         isLoading={countriesQuery.isLoading}
         error={countriesQuery.error}
         isEmpty={(countriesQuery.data?.length ?? 0) === 0}
-        emptyMessage="No destination countries available."
+        emptyMessage={t("calc.countryEmpty")}
         onRetry={() => void countriesQuery.refetch()}
       >
         <Field.Root>
           <Field.Label fontSize="xs" fontWeight="semibold" color="fg.muted">
-            Destination Country
+            {t("calc.country")}
           </Field.Label>
           <NativeSelect.Root size="lg">
             <NativeSelect.Field
@@ -151,8 +153,11 @@ export function CalculatorForm() {
                 });
               }}
             >
-              {(countriesQuery.data ?? []).map((country) => (
-                <option key={country.code} value={country.code}>
+              {(countriesQuery.data ?? []).map((country, index) => (
+                <option
+                  key={`${country.code}-${index + 1}`}
+                  value={country.code}
+                >
                   {country.name} ({country.currency})
                 </option>
               ))}
@@ -172,17 +177,19 @@ export function CalculatorForm() {
               onReceiveChange={handleReceiveChange}
             />
 
-            {/* Kurs */}
             <HStack justify="space-between" fontSize="xs">
               <HStack color="blue.600" fontWeight="semibold">
                 <ArrowUpDown size={14} aria-hidden />
                 {rateQuery.isLoading ? (
                   <Skeleton h="16px" w="160px" />
                 ) : rateQuery.error ? (
-                  <Text color="red.500">Rate unavailable. Retry later</Text>
+                  <Text color="red.500">{t("calc.rateUnavailable")}</Text>
                 ) : (
                   <Text>
-                    1 IDR = {rate.toFixed(6)} {draft.targetCurrency}
+                    {t("calc.rateValue", {
+                      rate: rate.toFixed(6),
+                      currency: draft.targetCurrency,
+                    })}
                   </Text>
                 )}
               </HStack>
@@ -192,14 +199,14 @@ export function CalculatorForm() {
       </Card.Root>
 
       <OptionCards
-        label="DELIVERY METHOD"
+        label="calc.deliveryMethod"
         options={SERVICES}
         value={draft.serviceType}
         onChange={(value: ServiceType) => updateDraft({ serviceType: value })}
       />
 
       <OptionCards
-        label="TRANSFER SPEED"
+        label="calc.transferSpeed"
         options={SPEEDS}
         value={draft.deliverySpeed}
         onChange={(value: DeliverySpeed) =>
@@ -210,18 +217,18 @@ export function CalculatorForm() {
       <Box bg="bg.panel" p={4} borderRadius="xl" borderWidth="1px">
         <VStack align="stretch" gap={2} fontSize="sm">
           <HStack justify="space-between" color="GrayText">
-            <Text>Sent Amount</Text>
+            <Text>{t("calc.sentAmount")}</Text>
             <Text fontWeight="medium" color="fg.muted">
               {formatIdr(effectiveSend)}
             </Text>
           </HStack>
 
           <HStack justify="space-between" color="GrayText">
-            <Text>Fee</Text>
+            <Text>{t("calc.fee")}</Text>
             <Text fontWeight="medium">{formatIdr(fee)}</Text>
           </HStack>
           <HStack justify="space-between" fontWeight="bold" fontSize="md">
-            <Text>Total Amount</Text>
+            <Text>{t("calc.totalAmount")}</Text>
             <Text color="blue.600">{formatIdr(total)}</Text>
           </HStack>
         </VStack>
@@ -234,7 +241,7 @@ export function CalculatorForm() {
         disabled={effectiveSend <= 0 || rate <= 0}
         onClick={handleContinue}
       >
-        Continue
+        {t("continue")}
         <ArrowRight size={18} aria-hidden />
       </Button>
     </VStack>

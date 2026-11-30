@@ -2,16 +2,18 @@
 
 import type { ReactNode } from "react";
 import { Button, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import { useTranslate } from "@/hooks/use-translate";
+import type { TranslationKey } from "@/lib/i18n";
 
 export interface OptionCardItem<T extends string> {
   value: T;
-  label: string;
-  description?: string;
+  label: TranslationKey;
+  description?: TranslationKey;
   icon: ReactNode;
 }
 
 interface OptionCardsProps<T extends string> {
-  label: string;
+  label: TranslationKey;
   options: readonly OptionCardItem<T>[];
   value: T;
   onChange: (value: T) => void;
@@ -23,10 +25,12 @@ export function OptionCards<T extends string>({
   value,
   onChange,
 }: OptionCardsProps<T>) {
+  const { t } = useTranslate();
+
   return (
     <VStack align="stretch" gap={2}>
       <Text fontSize="xs" fontWeight="semibold" color="fg.muted">
-        {label}
+        {t(label)}
       </Text>
       <SimpleGrid columns={{ base: 1, md: 2 }} gap={3}>
         {options.map((option) => (
@@ -52,10 +56,10 @@ export function OptionCards<T extends string>({
                 gap={2}
               >
                 {option.icon}
-                {option.label}
+                {t(option.label)}
               </Text>
               <Text fontSize="xs" color="GrayText" fontWeight="normal">
-                {option.description}
+                {option.description ? t(option.description) : null}
               </Text>
             </VStack>
           </Button>

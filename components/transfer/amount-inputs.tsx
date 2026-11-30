@@ -9,6 +9,7 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
+import { useTranslate } from "@/hooks/use-translate";
 
 interface AmountInputsProps {
   sendValue: string;
@@ -25,11 +26,13 @@ export function AmountInputs({
   onSendChange,
   onReceiveChange,
 }: AmountInputsProps) {
+  const { t } = useTranslate();
+
   return (
     <VStack align="stretch" gap={4}>
       <Field.Root>
         <Field.Label fontSize="xs" color="fg.muted">
-          You Send
+          {t("calc.youSend")}
         </Field.Label>
         <HStack>
           <Input
@@ -51,7 +54,7 @@ export function AmountInputs({
 
       <Field.Root>
         <Field.Label fontSize="xs" color="fg.muted">
-          Recipient gets
+          {t("calc.recipientGets")}
         </Field.Label>
         <HStack>
           <Input
@@ -71,7 +74,7 @@ export function AmountInputs({
       </Field.Root>
 
       <Text fontSize="xs" color="fg.muted">
-        Kurs {currency} to IDR
+        {t("calc.rateNote", { currency })}
       </Text>
     </VStack>
   );
